@@ -1,108 +1,94 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --color-background: #f7f9fb;
-  --color-surface: #f7f9fb;
-  --color-surface-dim: #d8dadc;
-  --color-surface-bright: #f7f9fb;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f2f4f6;
-  --color-surface-container: #eceef0;
-  --color-surface-container-high: #e6e8ea;
-  --color-surface-container-highest: #e0e3e5;
-  --color-on-surface: #191c1e;
-  --color-on-surface-variant: #464555;
-  --color-inverse-surface: #2d3133;
-  --color-inverse-on-surface: #eff1f3;
-  --color-outline: #777587;
-  --color-outline-variant: #c7c4d8;
-  --color-surface-tint: #4d44e3;
-  --color-primary: #3525cd;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #4f46e5;
-  --color-on-primary-container: #dad7ff;
-  --color-inverse-primary: #c3c0ff;
-  --color-secondary: #505f76;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #d0e1fb;
-  --color-on-secondary-container: #54647a;
-  --color-tertiary: #7e3000;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #a44100;
-  --color-on-tertiary-container: #ffd2be;
-  --color-error: #ba1a1a;
-  --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
-  --color-primary-fixed: #e2dfff;
-  --color-on-background: #191c1e;
-  --color-surface-variant: #e0e3e5;
+  --font-sans: 'Heebo', sans-serif;
 
-  --font-body-md: Inter, system-ui, sans-serif;
-  --font-headline-md: Inter, system-ui, sans-serif;
-  --font-title-sm: Inter, system-ui, sans-serif;
-  --font-label-lg: Inter, system-ui, sans-serif;
-  --font-label-md: Inter, system-ui, sans-serif;
-  --font-display-lg: Inter, system-ui, sans-serif;
-  --font-data-mono: "JetBrains Mono", monospace;
-
-  --spacing-unit: 4px;
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-gutter: 16px;
-  --spacing-margin-desktop: 32px;
-  --spacing-margin-mobile: 16px;
-
-  --radius-sm: 0.125rem;
-  --radius-DEFAULT: 0.25rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-full: 9999px;
+  --color-brand-gold: #c5a059;
+  --color-brand-gold-dark: #9e7d45;
+  --color-dark-marble: #0a0a0a;
+  --color-gold-light: #f9e1a0;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-on-background antialiased;
-    font-family: var(--font-body-md);
+    @apply m-0 overflow-x-hidden bg-black font-sans text-white antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(197, 160, 89, 0.4);
+    color: #fff;
   }
 }
 
-@layer utilities {
-  .font-body-md { font-family: var(--font-body-md); font-size: 16px; line-height: 24px; }
-  .font-body-sm { font-family: var(--font-body-md); font-size: 14px; line-height: 20px; }
-  .font-headline-md { font-family: var(--font-headline-md); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
-  .font-title-sm { font-family: var(--font-title-sm); font-size: 18px; line-height: 24px; font-weight: 600; }
-  .font-label-lg { font-family: var(--font-label-lg); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.01em; }
-  .font-label-md { font-family: var(--font-label-md); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.05em; }
-  .font-display-lg { font-family: var(--font-display-lg); font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
-  .font-data-mono { font-family: var(--font-data-mono); font-size: 14px; line-height: 20px; font-weight: 500; }
-  .text-body-md { font-size: 16px; line-height: 24px; }
-  .text-body-sm { font-size: 14px; line-height: 20px; }
-  .text-headline-md { font-size: 24px; line-height: 32px; }
-  .text-title-sm { font-size: 18px; line-height: 24px; }
-  .text-label-lg { font-size: 14px; line-height: 20px; }
-  .text-label-md { font-size: 12px; line-height: 16px; }
-  .text-display-lg { font-size: 32px; line-height: 40px; }
-  .text-data-mono { font-size: 14px; line-height: 20px; }
-  .scrollbar-hide::-webkit-scrollbar { display: none; }
-  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-
-  .page-main {
-    @apply flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 min-h-0;
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
-  }
-  @media (min-width: 768px) {
-    .page-main { padding-bottom: 2rem; }
+@layer components {
+  .marble-bg {
+    background-image: url('https://www.transparenttextures.com/patterns/black-mamba.png');
+    background-attachment: fixed;
   }
 
-  .page-shell {
-    @apply flex flex-col flex-1 min-h-0 overflow-hidden;
+  .gold-gradient-text {
+    background: linear-gradient(to bottom, #f9e1a0 0%, #c5a059 50%, #9e7d45 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  .mobile-nav-bar {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+  .gold-border {
+    border: 1px solid rgba(197, 160, 89, 0.4);
+  }
+
+  .glow-logo {
+    box-shadow: 0 0 60px 20px rgba(255, 230, 150, 0.2);
+  }
+
+  .section-title-line::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c5a059, transparent);
+    margin-top: 0.5rem;
+  }
+
+  .btn-gold {
+    background: linear-gradient(to bottom, #c5a059, #9e7d45);
+    color: #000;
+    transition: all 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+  }
+
+  .btn-gold:disabled {
+    filter: brightness(0.9);
+    cursor: default;
+  }
+
+  .menu-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu-card img {
+    transition: transform 0.5s ease;
+  }
+
+  .menu-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .menu-card-overlay {
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  }
+
+  .input-gold {
+    @apply w-full border-b-2 border-brand-gold/30 bg-transparent py-3 text-white transition-colors focus:border-brand-gold focus:ring-0;
   }
 }

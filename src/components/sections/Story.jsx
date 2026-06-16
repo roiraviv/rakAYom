@@ -1,25 +1,20 @@
 import { STORY_ITEMS } from '../../data/content'
-import { Icon } from '../ui/Icon'
+import { SvgIcon } from '../ui/SvgIcon'
 
 export function Story() {
   return (
-    <section id="story" className="border-b-2 border-outline-variant bg-surface-container-low py-24">
-      <div className="mx-auto max-w-container-max px-md text-center md:px-lg">
-        <h2 className="mb-xl text-headline-lg font-black uppercase text-primary-fixed md:text-[56px]">
-          למה לחכות למשלוח? תריחו ותטעמו!
-        </h2>
+    <section id="story" className="bg-white/5 py-24 backdrop-blur-sm">
+      <div className="container mx-auto px-6 text-center">
+        <h2 className="mb-16 text-4xl font-bold text-brand-gold">למה לחכות למשלוח? תריחו ותטעמו!</h2>
 
-        <div className="mt-xl grid grid-cols-1 gap-xl md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           {STORY_ITEMS.map((item) => (
-            <div
-              key={item.title}
-              className="group flex flex-col items-center border-2 border-outline-variant bg-espresso-black p-lg transition-colors hover:border-primary-fixed"
-            >
-              <div className="mb-md flex h-24 w-24 items-center justify-center rounded-full border-2 border-outline-variant bg-surface-container-high transition-colors group-hover:bg-primary-fixed group-hover:text-espresso-black">
-                <Icon name={item.icon} className="text-4xl" />
+            <div key={item.title} className="flex flex-col items-center">
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border-2 border-brand-gold">
+                <SvgIcon name={item.icon} className="h-10 w-10 text-brand-gold" />
               </div>
-              <h3 className="mb-sm text-headline-md font-bold text-primary">{item.title}</h3>
-              <p className="text-body-md text-on-surface-variant">{item.text}</p>
+              <h3 className="mb-4 text-xl font-bold">{item.title}</h3>
+              <p className="text-gray-400">{item.text}</p>
             </div>
           ))}
         </div>

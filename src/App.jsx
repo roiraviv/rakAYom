@@ -1,26 +1,25 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import AppLayout from './components/layout/AppLayout';
-import DashboardPage from './pages/DashboardPage';
-import POSPage from './pages/POSPage';
-import RepairLabPage from './pages/RepairLabPage';
-import InventoryPage from './pages/InventoryPage';
-import CRMPage from './pages/CRMPage';
-import SettingsPage from './pages/SettingsPage';
+import { Header } from './components/layout/Header'
+import { Footer } from './components/layout/Footer'
+import { Hero } from './components/sections/Hero'
+import { SensoryMenu } from './components/sections/SensoryMenu'
+import { Story } from './components/sections/Story'
+import { Branches } from './components/sections/Branches'
+import { Contact } from './components/sections/Contact'
 
-export default function App() {
+function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="pos" element={<POSPage />} />
-          <Route path="repairs" element={<RepairLabPage />} />
-          <Route path="inventory" element={<InventoryPage />} />
-          <Route path="crm" element={<CRMPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
+    <div className="marble-bg min-h-screen">
+      <Header />
+      <main>
+        <Hero />
+        <SensoryMenu />
+        <Story />
+        <Branches />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  )
 }
+
+export default App

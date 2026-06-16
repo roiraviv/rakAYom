@@ -1,41 +1,42 @@
-import { HERO_BG, LOGO } from '../../data/content'
-import { Icon } from '../ui/Icon'
+import { HERO_BG } from '../../data/content'
+import { SvgIcon } from '../ui/SvgIcon'
 
 export function Hero() {
   return (
-    <header className="relative flex min-h-[80vh] flex-col items-center justify-center overflow-hidden border-b-2 border-outline-variant text-center">
+    <section className="relative flex min-h-[921px] flex-col items-center justify-center overflow-hidden pt-32 pb-20 text-center">
       <div className="absolute inset-0 z-0 opacity-40">
-        <img
-          alt="תבלינים ואגוזים מתעופפים באוויר מעל קערת עץ על רקע כהה"
-          className="h-full w-full object-cover"
-          src={HERO_BG}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso-black via-transparent to-espresso-black" />
+        <img alt="" className="h-full w-full object-cover" src={HERO_BG} />
       </div>
 
-      <div className="relative z-10 mx-auto mt-xl flex max-w-4xl flex-col items-center gap-lg px-md">
-        <img
-          alt="לוגו גדול רק היום"
-          className="mb-md h-48 w-48 rounded-full border-4 border-market-yellow object-contain shadow-[0_0_30px_rgba(255,225,0,0.3)] md:h-64 md:w-64"
-          src={LOGO}
-        />
-        <h1 className="font-display text-display-lg font-black leading-tight text-primary-fixed drop-shadow-2xl md:text-[80px]">
-          הַחֲוָיָה הַחוּשִׁית שֶׁל רַק הַיּוֹם,
+      <div className="relative z-10 container mx-auto px-6">
+        <div className="glow-logo mx-auto mb-12 flex h-48 w-48 items-center justify-center rounded-full border-4 border-brand-gold bg-gold-light">
+          <div className="text-center text-black">
+            <div className="text-4xl leading-none font-black">רק היום</div>
+            <div className="text-xs font-bold tracking-widest">כל יום</div>
+          </div>
+        </div>
+
+        <h1 className="gold-gradient-text mb-6 text-5xl leading-tight font-black md:text-7xl">
+          החוויה החושית של רק היום,
           <br />
-          עַכְשָׁיו כָּל יוֹם.
+          עכשיו כל יום.
         </h1>
-        <p className="max-w-2xl border border-outline-variant bg-espresso-black/80 p-4 text-body-lg font-semibold text-on-surface md:text-2xl">
-          בית קלייה פרימיום, פיצוחים טריים, שוקולדים בוטיק, תבלינים נדירים, תה פרימיום, אלכוהול
-          משובח, ועוד.
-        </p>
+
+        <div className="mx-auto mb-10 max-w-2xl border border-brand-gold/30 bg-black/40 p-6 backdrop-blur-sm">
+          <p className="text-lg leading-relaxed text-gray-200">
+            בואו ליהנות מאיכות, פרימיום ושירות ללא פשרות. שוקולדים בוטיק, ממרחים נדירים, תה
+            פרימיום, אלכוהול משובח ועוד.
+          </p>
+        </div>
+
         <a
           href="#branches"
-          className="group mt-lg inline-flex items-center justify-center border-2 border-market-yellow bg-market-yellow px-xl py-md text-headline-md font-bold text-espresso-black transition-all duration-300 hover:bg-espresso-black hover:text-market-yellow"
+          className="btn-gold mx-auto flex items-center justify-center gap-3 rounded-sm px-10 py-4 text-xl font-bold"
         >
           <span>בואו לבקר אותנו בסניפים</span>
-          <Icon name="storefront" className="mr-sm transition-transform group-hover:translate-x-1" />
+          <SvgIcon name="storefront" className="h-6 w-6" />
         </a>
       </div>
-    </header>
+    </section>
   )
 }

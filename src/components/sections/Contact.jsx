@@ -13,48 +13,48 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-3xl px-md py-24 md:px-lg">
-      <div className="border-2 border-outline-variant bg-surface-container p-xl">
-        <h2 className="mb-md inline-block border-b-2 border-primary-fixed pb-sm text-headline-lg font-black text-primary">
-          צרו קשר
-        </h2>
-        <p className="mb-lg text-body-md text-on-surface-variant">
-          יש לכם שאלה? הזמנה מיוחדת לאירוע? דברו איתנו.
-        </p>
+    <section id="contact" className="bg-dark-marble py-24">
+      <div className="container mx-auto px-6">
+        <div className="gold-border relative mx-auto max-w-3xl bg-black/60 p-12">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-4xl font-bold text-white">צרו קשר</h2>
+            <p className="text-gray-400">יש לכם שאלה? מעוניינים להזמין? השאירו פרטים ונחזור אליכם.</p>
+          </div>
 
-        <form className="space-y-md" onSubmit={handleSubmit}>
-          <div>
-            <label className="sr-only" htmlFor="name">
-              שם מלא
-            </label>
-            <input className="input-field" id="name" name="name" placeholder="שם מלא" type="text" required />
-          </div>
-          <div>
-            <label className="sr-only" htmlFor="phone">
-              טלפון
-            </label>
-            <input className="input-field" id="phone" name="phone" placeholder="מספר טלפון" type="tel" required />
-          </div>
-          <div>
-            <label className="sr-only" htmlFor="message">
-              הודעה
-            </label>
-            <textarea
-              className="input-field resize-none"
-              id="message"
-              name="message"
-              placeholder="איך נוכל לעזור?"
-              rows={4}
-            />
-          </div>
-          <button
-            className="mt-md w-full border-2 border-primary py-sm text-headline-md font-bold uppercase text-primary transition-all duration-300 hover:bg-primary hover:text-espresso-black disabled:cursor-default disabled:bg-primary disabled:text-espresso-black"
-            type="submit"
-            disabled={submitted}
-          >
-            {submitted ? 'נשלח בהצלחה!' : 'שלח הודעה'}
-          </button>
-        </form>
+          <form className="space-y-8" onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+              <div className="space-y-2">
+                <label className="block text-sm text-gray-400" htmlFor="name">
+                  שם מלא
+                </label>
+                <input className="input-gold" id="name" name="name" type="text" required />
+              </div>
+              <div className="space-y-2">
+                <label className="block text-sm text-gray-400" htmlFor="email">
+                  דוא&quot;ל
+                </label>
+                <input className="input-gold" id="email" name="email" type="email" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-sm text-gray-400" htmlFor="phone">
+                טלפון
+              </label>
+              <input className="input-gold" id="phone" name="phone" type="tel" required />
+            </div>
+
+            <div className="pt-6">
+              <button
+                className="btn-gold w-full py-4 text-xl font-bold tracking-widest uppercase"
+                type="submit"
+                disabled={submitted}
+              >
+                {submitted ? 'נשלח בהצלחה!' : 'שלח הודעה'}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   )

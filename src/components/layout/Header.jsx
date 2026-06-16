@@ -1,57 +1,58 @@
 import { useState } from 'react'
-import { LOGO, NAV_LINKS } from '../../data/content'
-import { Icon } from '../ui/Icon'
+import { NAV_LINKS } from '../../data/content'
+import { SvgIcon } from '../ui/SvgIcon'
 
 export function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b-2 border-primary-fixed bg-surface">
-      <div className="mx-auto flex w-full max-w-container-max items-center justify-between px-lg py-md">
-        <a href="#" className="flex items-center gap-2 text-headline-md font-black text-primary-fixed">
-          <img alt="רק היום - כל יום לוגו" className="h-10 w-10 rounded-full object-contain" src={LOGO} />
-          <span>רק היום - כל יום</span>
+    <header className="fixed top-0 right-0 left-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">
+      <nav className="container mx-auto flex items-center justify-between px-6 py-4">
+        <a href="#" className="flex items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-gold">
+            <span className="text-[10px] font-bold text-black">RJ</span>
+          </div>
+          <span className="hidden text-lg font-bold sm:inline">רק היום - כל יום</span>
         </a>
 
-        <div className="hidden gap-lg md:flex">
+        <ul className="hidden gap-6 text-sm font-medium text-gray-300 md:flex">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-label-bold font-bold text-on-surface transition-colors duration-200 hover:text-primary-fixed"
-            >
-              {link.label}
-            </a>
+            <li key={link.href}>
+              <a href={link.href} className="transition hover:text-brand-gold">
+                {link.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <button
           type="button"
-          className="text-primary-fixed md:hidden"
+          className="text-brand-gold md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? 'סגור תפריט' : 'פתח תפריט'}
           aria-expanded={open}
         >
-          <Icon name={open ? 'close' : 'menu'} className="text-3xl" />
+          <SvgIcon name={open ? 'close' : 'menu'} className="h-7 w-7" />
         </button>
-      </div>
+      </nav>
 
       {open && (
-        <div className="border-t-2 border-outline-variant bg-surface-container md:hidden">
-          <div className="flex flex-col gap-1 px-lg py-md">
+        <div className="border-t border-white/10 bg-black/95 md:hidden">
+          <ul className="flex flex-col gap-1 px-6 py-4">
             {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="px-md py-sm text-label-bold font-bold text-on-surface transition-colors hover:text-primary-fixed"
-              >
-                {link.label}
-              </a>
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-sm font-medium text-gray-300 transition hover:text-brand-gold"
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
-    </nav>
+    </header>
   )
 }
