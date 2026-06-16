@@ -8,7 +8,7 @@ import { Contact } from './components/sections/Contact'
 
 function App() {
   return (
-    <div className="marble-bg min-h-screen">
+    <>
       <Header />
       <main>
         <Hero />
@@ -18,7 +18,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
 
